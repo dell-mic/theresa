@@ -185,7 +185,7 @@ body:has(#impressum:target) .to-home { display: inline; }
         <p class="tagline">Technologie<span>|</span>Daten<span>|</span>Community</p>
         <p class="bio">Hi, ich bin Theresa! Ich arbeite als Senior Managerin im Center of Competence Big Data – AI Platforms &amp; Services bei Bosch Digital. Nach meinem Bachelor in Betriebswirtschaftslehre und dem Master in Wirtschaftsinformatik an der Universität Mannheim bin ich über das Junior Managers Program bei Bosch eingestiegen. Heute liegt mein Schwerpunkt auf der IT-Integration bei M&amp;A-Projekten. Neben der Arbeit engagiere ich mich dafür, mehr Frauen und Nachwuchs für IT zu begeistern.</p>
         <ul class="icons">
-          <li><a href="mailto:theresa.best@gmx.de" aria-label="E-Mail schreiben">
+          <li><a class="mailto" data-mail="dGhlcmVzYUBtZGVsbC5vcmc=" href="#" aria-label="E-Mail schreiben">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.1.5 7.9 6.3 7.9-6.3H4.1zM20 7.8l-7.4 5.9a1 1 0 0 1-1.2 0L4 7.8v10.7c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V7.8z"/></svg>
           </a></li>
           <li><a href="https://www.linkedin.com/in/theresa-best-765bb4b3/" target="_blank" rel="noopener" aria-label="LinkedIn">
@@ -210,7 +210,7 @@ body:has(#impressum:target) .to-home { display: inline; }
       <h1>Impressum</h1>
       <p>Theresa Best</p>
       <h3>Kontakt:</h3>
-      <p>E-Mail: <a href="mailto:theresa.best@gmx.de">theresa.best@gmx.de</a></p>
+      <p>E-Mail: <a class="mailto" data-mail="dGhlcmVzYUBtZGVsbC5vcmc=" href="#">…</a></p>
       <h2>Haftungsausschluss</h2>
       <h3>Haftung für Inhalte</h3>
       <p>
@@ -300,6 +300,14 @@ body:has(#impressum:target) .to-home { display: inline; }
     © Theresa Best<span aria-hidden="true"> · </span><a class="to-impressum" href="#impressum">Impressum</a><a class="to-home" href="#">Zurück</a>
   </footer>
 </div>
+
+<script>
+  document.querySelectorAll("a.mailto").forEach((a) => {
+    const email = atob(a.dataset.mail);
+    a.href = "mailto:" + email;
+    if (!a.querySelector("svg")) a.textContent = email;
+  });
+</script>
 
 <!-- Matomo -->
 <script>
