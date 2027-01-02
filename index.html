@@ -301,20 +301,16 @@ body:has(#impressum:target) .to-home { display: inline; }
   </footer>
 </div>
 
-<!-- Matomo: noch nicht aktiv. Zum Einschalten SITE_ID (2x) ersetzen und den
-     folgenden Block aus diesem Kommentar herauslösen:
-
 <script>
   var _paq = [
     ["disableCookies"],
+    ["setTrackerUrl", "https://piwik.mdell.org/piwik.php"],
+    ["setSiteId", 11],
     ["trackPageView"],
     ["enableLinkTracking"],
-    ["setTrackerUrl", "https://piwik.mdell.org/piwik.php"],
-    ["setSiteId", SITE_ID],
   ];
 </script>
 <script async src="https://piwik.mdell.org/piwik.js"></script>
-<noscript><img src="https://piwik.mdell.org/piwik.php?idsite=SITE_ID" alt=""></noscript>
--->
+<noscript><img src="https://piwik.mdell.org/piwik.php?idsite=11&amp;rec=1" alt="" /></noscript>
 </body>
 </html>
